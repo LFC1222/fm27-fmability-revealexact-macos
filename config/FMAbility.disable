@@ -1,0 +1,12 @@
+# Disabled FM-Ability patches (one class name per line; '#' = comment).
+# These 5 hook the game's native scouting-report / interop channel methods.
+# On Apple Silicon that interop pipeline is dead (responses=0, decoded=0) and,
+# with RevealExact=true, its output is bypassed entirely — so disabling them
+# removes the fragile wide-struct detours (the arm64 JIT-assert crash surface)
+# while keeping the true-CA/PA reveal (StarPatches/ExpectPatches/RebindPatch/
+# TacticsSlotPatch) and the Driver fully intact.
+ReportChannelCapturePatch
+ReportChannelDataPatch
+BackendChannelActionTracePatch
+BackendChannelOpenTracePatch
+NativeReportActivationEventPatch

@@ -1,0 +1,50 @@
+--- a/Settings.cs	2026-12-22 17:59:10
++++ b/Settings.cs	2026-12-22 17:47:18
+@@ -36,8 +36,11 @@
+ 
+ 	public readonly ConfigEntry<bool> ColorUnscoutedRanges;
+ 
++	public readonly ConfigEntry<bool> RevealExact;
++
+ 	public Settings(ConfigFile config)
+ 	{
+ 		ColorUnscoutedRanges = config.Bind("Appearance", "ColorUnscoutedRanges", defaultValue: false, "Color CA and PA ranges even when the player is not fully scouted. Default: false.");
++		RevealExact = config.Bind("Appearance", "RevealExact", defaultValue: true, "Show the true exact CA/PA read from the game's memory, ignoring scouting-knowledge limits (single-player). Default: true.");
+ 	}
+ }
+--- a/AbilityPrivacy.cs	2026-12-22 17:59:14
++++ b/AbilityPrivacy.cs	2026-12-22 17:47:22
+@@ -1561,6 +1561,10 @@
+ 
+ 	internal static Rating RatingFor(int player, int native, bool potential = false)
+ 	{
++		if (Plugin.S.RevealExact.Value && native >= 1 && native <= 200)
++		{
++			return new Rating(native, native);
++		}
+ 		KnowledgeLevel knowledgeLevel = Knowledge(player);
+ 		int pa;
+ 		if (potential && knowledgeLevel == KnowledgeLevel.None)
+--- a/Labels.cs	2026-12-22 17:59:12
++++ b/Labels.cs	2026-12-22 17:51:31
+@@ -93,6 +93,8 @@
+ 
+ 	private static int s_debugLines;
+ 
++	private static int s_revealAudit;
++
+ 	private static long s_windowStart;
+ 
+ 	private static float s_nextReask;
+@@ -624,6 +626,11 @@
+ 				text2 = AbilityPrivacy.DisplayRating(person, default);
+ 			}
+ 			text = text2;
++			if (flag4 && S.RevealExact.Value && s_revealAudit < 100)
++			{
++				s_revealAudit++;
++				Plugin.L.LogInfo($"FM-Ability REVEAL person={person} kind={kind} mode={t.Mode} ca={ca} pa={pa} text='{text2}'");
++			}
+ 		}
+ 		EnsureLabel(t);
+ 		Apply(t);

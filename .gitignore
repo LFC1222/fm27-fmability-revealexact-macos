@@ -1,0 +1,7 @@
+# Never redistribute the compiled plugin (contains the original author's code).
+*.dll
+# Build / tooling noise
+bin/
+obj/
+*.user
+.DS_Store
