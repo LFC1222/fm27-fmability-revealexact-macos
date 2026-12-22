@@ -35,8 +35,11 @@ blur for single-player use.
 With this applied (and `RevealExact` on, which is the default), CA and PA cells show the real
 numbers, e.g. a player reading **CA 147 / PA 164** instead of a shaded star range.
 
-<!-- Add a screenshot to screenshots/ and reference it here, e.g.: -->
-<!-- ![Squad screen showing true CA/PA](screenshots/squad.png) -->
+![FM27 Player Database with true CA/PA revealed](screenshots/player-database-true-ca-pa.png)
+
+*The Player Database (Recruitment) view: every player shows exact **Ability** (CA) and
+**Potential** (PA) numbers — even though all of them read "Scouting Required / Knowledge:
+None." That's the whole point: the true values, regardless of how well they're scouted.*
 
 ---
 
